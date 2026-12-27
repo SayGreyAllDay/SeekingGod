@@ -40,7 +40,7 @@ import {
 
 type ActiveView = 'queue' | 'map' | 'logoff' | 'blacklist' | 'routing' | 'export';
 
-const STORAGE_KEY = 'atlas-queue-state-v1';
+const STORAGE_KEY = 'atlas-queue-state-v2';
 
 interface PersistedState {
   targets: StructureTarget[];
@@ -52,7 +52,7 @@ interface PersistedState {
 
 function loadState(): PersistedState {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(STORAGE_KEY) ?? window.localStorage.getItem('atlas-queue-state-v1');
     if (!raw) {
       return {
         targets: INITIAL_TARGETS,
@@ -64,22 +64,27 @@ function loadState(): PersistedState {
     }
     const parsed = JSON.parse(raw) as Partial<PersistedState>;
     const defaultCfg = createDefaultConfig();
+    const configToUse = parsed.config
+      ? {
+          ...defaultCfg,
+          ...parsed.config,
+          worldSeed:
+            !parsed.config.worldSeed || parsed.config.worldSeed === '-4172144997902289642'
+              ? defaultCfg.worldSeed
+              : parsed.config.worldSeed,
+          elytraProfile: { ...defaultCfg.elytraProfile, ...(parsed.config.elytraProfile ?? {}) },
+          routing: { ...defaultCfg.routing, ...(parsed.config.routing ?? {}) },
+          scanning: { ...defaultCfg.scanning, ...(parsed.config.scanning ?? {}) },
+          stashing: { ...defaultCfg.stashing, ...(parsed.config.stashing ?? {}) },
+          keybinds: { ...defaultCfg.keybinds, ...(parsed.config.keybinds ?? {}) },
+          logoutCapture: { ...defaultCfg.logoutCapture, ...(parsed.config.logoutCapture ?? {}) },
+          stability: { ...defaultCfg.stability, ...(parsed.config.stability ?? {}) },
+        }
+      : defaultCfg;
     return {
       targets: Array.isArray(parsed.targets) && parsed.targets.length > 0 ? parsed.targets : INITIAL_TARGETS,
       blacklist: Array.isArray(parsed.blacklist) ? parsed.blacklist : INITIAL_BLACKLIST,
-      config: parsed.config
-        ? {
-            ...defaultCfg,
-            ...parsed.config,
-            elytraProfile: { ...defaultCfg.elytraProfile, ...(parsed.config.elytraProfile ?? {}) },
-            routing: { ...defaultCfg.routing, ...(parsed.config.routing ?? {}) },
-            scanning: { ...defaultCfg.scanning, ...(parsed.config.scanning ?? {}) },
-            stashing: { ...defaultCfg.stashing, ...(parsed.config.stashing ?? {}) },
-            keybinds: { ...defaultCfg.keybinds, ...(parsed.config.keybinds ?? {}) },
-            logoutCapture: { ...defaultCfg.logoutCapture, ...(parsed.config.logoutCapture ?? {}) },
-            stability: { ...defaultCfg.stability, ...(parsed.config.stability ?? {}) },
-          }
-        : defaultCfg,
+      config: configToUse,
       startCoords:
         parsed.startCoords && typeof parsed.startCoords.x === 'number'
           ? parsed.startCoords

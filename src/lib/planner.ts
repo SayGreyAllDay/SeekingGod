@@ -68,7 +68,7 @@ export function createDefaultConfig(): PlannerConfig {
   return {
     modLoader: 'fabric',
     minecraftVersion: '1.21.11',
-    worldSeed: '-4172144997902289642',
+    worldSeed: '7540332306713543803',
     targetItemId: 'minecraft:enchanted_golden_apple',
     travelMode: 'walking',
     elytraFlyEnabled: false,

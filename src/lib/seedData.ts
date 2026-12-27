@@ -1,7 +1,8 @@
 import { computeChunkHash, computeChunkKey } from './planner';
 import { BlacklistEntry, LogoutSnapshot, StructureTarget } from './types';
 
-const SEED = '-4172144997902289642';
+export const CONSTANTIAM_SEED = '7540332306713543803';
+const SEED = CONSTANTIAM_SEED;
 const BASE_TIME = Date.now();
 
 function makeTarget(

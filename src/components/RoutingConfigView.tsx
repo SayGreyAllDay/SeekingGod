@@ -79,6 +79,9 @@ export function RoutingConfigView({ config, onChange }: RoutingConfigViewProps) 
                 onChange={(e) => updateField('worldSeed', e.target.value)}
                 className="mt-1 w-full px-3 py-2 text-sm font-mono bg-surface border border-border-hairline rounded-lg text-ink focus:outline-none focus:border-accent"
               />
+              <span className="mt-1 block text-[11px] text-ink-muted leading-tight">
+                Constantiam seed: <strong className="font-mono text-ink">7540332306713543803</strong>. Server updates mean outer new chunks accurately match 1.21.11, while inner legacy chunks near spawn may have shifted.
+              </span>
             </label>
           </div>
 

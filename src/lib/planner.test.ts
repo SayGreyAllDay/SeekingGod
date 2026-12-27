@@ -22,6 +22,7 @@ test('default config uses Fabric 1.21.11 and walking mode as default', () => {
   const cfg = createDefaultConfig();
   assert.equal(cfg.modLoader, 'fabric');
   assert.equal(cfg.minecraftVersion, '1.21.11');
+  assert.equal(cfg.worldSeed, '7540332306713543803');
   assert.equal(cfg.travelMode, 'walking');
   assert.equal(cfg.elytraFlyEnabled, false);
   assert.equal(cfg.targetItemId, 'minecraft:enchanted_golden_apple');

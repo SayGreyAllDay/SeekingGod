@@ -1,6 +1,7 @@
 {
   "loader": "fabric",
   "minecraftVersion": "1.21.11",
+  "worldSeed": "7540332306713543803",
   "navigation": {
     "defaultMode": "walking",
     "speedBlocksPerSec": 4.317,
