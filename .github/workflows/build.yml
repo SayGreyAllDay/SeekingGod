@@ -26,9 +26,8 @@ jobs:
         run: |
           mkdir -p .gradle-libs build/classes build/libs
           curl -sL -o .gradle-libs/fabric-loader.jar https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.16.10/fabric-loader-0.16.10.jar
-          curl -sL -o .gradle-libs/modmenu.jar https://cdn.modrinth.com/data/mOgUtqfg/versions/17.0.1%2B1.21.11/modmenu-17.0.1+1.21.11.jar
           echo "Compiling Java mod sources..."
-          javac -encoding UTF-8 --release 21 -cp ".gradle-libs/*" -d build/classes $(find src/main/java -name "*.java")
+          javac -encoding UTF-8 --release 21 -cp .gradle-libs/fabric-loader.jar -d build/classes $(find src/main/java -name "*.java")
           cp -r src/main/resources/* build/classes/
           cd build/classes
           jar -cfm ../libs/notch-hunter-1.0.0+1.21.11.jar META-INF/MANIFEST.MF *
