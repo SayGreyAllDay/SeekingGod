@@ -1,0 +1,58 @@
+name: Build & Release
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build, Test & Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Verify TypeScript & lint
+        run: npm run lint
+
+      - name: Run unit test suite
+        run: npm test
+
+      - name: Build production web bundle
+        run: npm run build
+
+      - name: Package production release archive
+        run: |
+          cd dist
+          zip -r ../notch-hunter-release.zip .
+          cd ..
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: notch-hunter-web-bundle
+          path: notch-hunter-release.zip
+
+      - name: Publish to "latest" release
+        if: github.ref == 'refs/heads/main' || github.ref_name == github.event.repository.default_branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest notch-hunter-release.zip \
+            --title "Notch Hunter (Atlas Queue latest build)" \
+            --notes "Automated build and release of Notch Hunter (Atlas Queue) for enchanted golden apple structure seed queue and route planning. Built from ${GITHUB_SHA::7}." \
+            --target "$GITHUB_SHA"
