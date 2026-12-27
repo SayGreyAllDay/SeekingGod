@@ -142,18 +142,18 @@ test('export bundle includes shulker box and ender chest stashing rules', () => 
   assert.ok(bundle.baritoneCommands.includes('Ender chest deposit: deposit full shulker'));
 });
 
-test('default config and exports bind Right Ctrl + L to open settings', () => {
+test('default config and exports bind F6 to open settings', () => {
   const cfg = createDefaultConfig();
-  assert.equal(cfg.keybinds.openConfigLabel, 'Right Ctrl + L');
-  assert.equal(cfg.keybinds.openConfigModifier, 'key.keyboard.right.control');
-  assert.equal(cfg.keybinds.openConfigKey, 'key.keyboard.l');
+  assert.equal(cfg.keybinds.openConfigLabel, 'F6');
+  assert.equal(cfg.keybinds.openConfigModifier, 'key.keyboard.unknown');
+  assert.equal(cfg.keybinds.openConfigKey, 'key.keyboard.f6');
 
   const bundle = generateExportBundle(INITIAL_TARGETS, INITIAL_BLACKLIST, cfg, { x: 0, y: 64, z: 0 });
   const modCfg = JSON.parse(bundle.modConfigJson);
-  assert.equal(modCfg.keybinds.openConfig.modifier, 'key.keyboard.right.control');
-  assert.equal(modCfg.keybinds.openConfig.key, 'key.keyboard.l');
-  assert.equal(modCfg.keybinds.openConfig.label, 'Right Ctrl + L');
-  assert.ok(bundle.baritoneCommands.includes('Open settings keybind: Right Ctrl + L'));
+  assert.equal(modCfg.keybinds.openConfig.modifier, 'key.keyboard.unknown');
+  assert.equal(modCfg.keybinds.openConfig.key, 'key.keyboard.f6');
+  assert.equal(modCfg.keybinds.openConfig.label, 'F6');
+  assert.ok(bundle.baritoneCommands.includes('Open settings keybind: F6'));
 });
 
 test('logout snapshot sorts players first, assesses risk, and exports cleanly', () => {

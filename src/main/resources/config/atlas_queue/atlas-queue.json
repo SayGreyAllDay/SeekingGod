@@ -31,9 +31,9 @@
   },
   "keybinds": {
     "openConfig": {
-      "modifier": "key.keyboard.right.control",
-      "key": "key.keyboard.l",
-      "label": "Right Ctrl + L"
+      "modifier": "key.keyboard.unknown",
+      "key": "key.keyboard.f6",
+      "label": "F6"
     }
   },
   "stability": {

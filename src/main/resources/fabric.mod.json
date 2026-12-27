@@ -16,7 +16,17 @@
   "entrypoints": {
     "client": [
       "com.atlasqueue.AtlasQueueClient"
+    ],
+    "modmenu": [
+      "com.atlasqueue.AtlasQueueModMenuApi"
     ]
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "website": "https://github.com/SayGreyAllDay/Notch-Hunter"
+      }
+    }
   },
   "depends": {
     "fabricloader": ">=0.16.10",

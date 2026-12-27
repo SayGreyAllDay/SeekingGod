@@ -12,8 +12,8 @@ public class AtlasQueueConfig {
     public String travelMode = "walking"; // walking, elytra, highway
     public boolean elytraFlyEnabled = false;
 
-    public String openConfigKey = "key.keyboard.l";
-    public String openConfigModifier = "key.keyboard.right.control";
+    public String openConfigKey = "key.keyboard.f6";
+    public String openConfigModifier = "key.keyboard.unknown";
 
     public boolean autoCollectAndAdvance = true;
     public boolean stashIntoEmptyShulker = true;
