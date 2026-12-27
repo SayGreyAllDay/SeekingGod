@@ -10,18 +10,37 @@ permissions:
 
 jobs:
   build:
-    name: Build, Test & Release
+    name: Build Fabric Mod Jar & Web Bundle
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Compile & Package Fabric Mod (.jar)
+        run: |
+          mkdir -p build/classes build/libs
+          echo "Compiling Java mod sources..."
+          javac -encoding UTF-8 --release 21 -d build/classes $(find src/main/java -name "*.java")
+          cp -r src/main/resources/* build/classes/
+          cd build/classes
+          jar -cfm ../libs/notch-hunter-1.0.0+1.21.11.jar META-INF/MANIFEST.MF *
+          cp ../libs/notch-hunter-1.0.0+1.21.11.jar ../libs/atlas-queue-1.0.0+1.21.11.jar
+          cd ../..
+          cp build/libs/*.jar .
+          ls -la *.jar
+
+      - name: Set up Node.js 20
         uses: actions/setup-node@v4
         with:
           node-version: "20"
 
-      - name: Install dependencies
+      - name: Install web dependencies
         run: npm install --legacy-peer-deps
 
       - name: Verify TypeScript & lint
@@ -33,25 +52,41 @@ jobs:
       - name: Build production web bundle
         run: npm run build
 
-      - name: Package production release archive
+      - name: Package production web release archive
         run: |
           cd dist
           zip -r ../notch-hunter-release.zip .
           cd ..
 
-      - name: Upload build artifact
+      - name: Upload Mod Jar artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: notch-hunter-mod-jars
+          path: "*.jar"
+
+      - name: Upload Web Bundle artifact
         uses: actions/upload-artifact@v4
         with:
           name: notch-hunter-web-bundle
           path: notch-hunter-release.zip
 
-      - name: Publish to "latest" release
+      - name: Publish to "latest" release with JAR and Web assets
         if: github.ref == 'refs/heads/main' || github.ref_name == github.event.repository.default_branch
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete latest --yes --cleanup-tag || true
-          gh release create latest notch-hunter-release.zip \
-            --title "Notch Hunter (Atlas Queue latest build)" \
-            --notes "Automated build and release of Notch Hunter (Atlas Queue) for enchanted golden apple structure seed queue and route planning. Built from ${GITHUB_SHA::7}." \
+          gh release create latest \
+            notch-hunter-1.0.0+1.21.11.jar \
+            atlas-queue-1.0.0+1.21.11.jar \
+            notch-hunter-release.zip \
+            --title "Notch Hunter v1.0.0+1.21.11" \
+            --notes "### Notch Hunter (Atlas Queue) Release v1.0.0+1.21.11
+
+          #### Downloads
+          - **Fabric Mod (.jar)**: \`notch-hunter-1.0.0+1.21.11.jar\` (Minecraft 1.21.11 client mod)
+          - **Alternate Jar Name**: \`atlas-queue-1.0.0+1.21.11.jar\`
+          - **Web Workbench**: \`notch-hunter-release.zip\` (Standalone HTML5 seed queue and EV route planner)
+
+          Built automatically from commit ${GITHUB_SHA::7}." \
             --target "$GITHUB_SHA"

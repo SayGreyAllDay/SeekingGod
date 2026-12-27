@@ -1,0 +1,7 @@
+Manifest-Version: 1.0
+Implementation-Title: Notch Hunter (Atlas Queue)
+Implementation-Version: 1.0.0+1.21.11
+Fabric-Minecraft-Version: 1.21.11
+Fabric-Gradle-Version: 8.11.1
+Main-Class: com.atlasqueue.AtlasQueueClient
+

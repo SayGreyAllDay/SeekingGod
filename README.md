@@ -32,9 +32,11 @@ npm run build
 
 ## GitHub Actions Release
 
-Automated builds and releases are managed via `.github/workflows/build-and-release.yml`. Every push to `main` executes:
-1. TypeScript typecheck and linting (`npm run lint`)
-2. Planner algorithm regression tests (`npm test`)
-3. Vite production bundle compilation (`npm run build`)
-4. Standalone release archive packaging (`notch-hunter-release.zip`)
-5. Automatic GitHub Release publishing tagged as `latest`
+Automated builds and releases are managed via `.github/workflows/build.yml`. Every push to `main` executes:
+1. Java 21 compilation of the Fabric client mod and packaging into `notch-hunter-1.0.0+1.21.11.jar` and `atlas-queue-1.0.0+1.21.11.jar`
+2. TypeScript typecheck and linting (`npm run lint`)
+3. Planner algorithm regression tests (`npm test`)
+4. Vite production bundle compilation (`npm run build`)
+5. Standalone release archive packaging (`notch-hunter-release.zip`)
+6. Automatic GitHub Release publishing with direct `.jar` and `.zip` asset downloads
+

@@ -1,0 +1,48 @@
+{
+  "loader": "fabric",
+  "minecraftVersion": "1.21.11",
+  "navigation": {
+    "defaultMode": "walking",
+    "speedBlocksPerSec": 4.317,
+    "elytraSpeedBlocksPerSec": 28.5,
+    "elytraFlyEnabled": false,
+    "preferNetherRoof": true,
+    "netherRoofY": 120
+  },
+  "scanner": {
+    "strictItemIdMatch": true,
+    "matchIds": [
+      "minecraft:enchanted_golden_apple"
+    ],
+    "structureTypes": [
+      "desert_pyramid",
+      "dungeon",
+      "ancient_city",
+      "woodland_mansion",
+      "ruined_portal"
+    ]
+  },
+  "stashing": {
+    "stashIntoEmptyShulker": true,
+    "shulkerItemMatch": "minecraft:*shulker_box",
+    "depositFullShulkerInEnderChest": true,
+    "enderChestItemId": "minecraft:ender_chest"
+  },
+  "keybinds": {
+    "openConfig": {
+      "modifier": "key.keyboard.right.control",
+      "key": "key.keyboard.l",
+      "label": "Right Ctrl + L"
+    }
+  },
+  "stability": {
+    "minTpsThreshold": 14,
+    "autoRequeueOnDisconnect": true,
+    "reconnectBackoffSec": 15
+  },
+  "failureCache": {
+    "persistFile": "config/atlas_queue/blacklist.json",
+    "defaultCooldownHours": 48,
+    "permanentOnVersionMismatch": true
+  }
+}

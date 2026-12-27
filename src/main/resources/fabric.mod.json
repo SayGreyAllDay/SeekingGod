@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "atlas_queue",
+  "version": "1.0.0+1.21.11",
+  "name": "Notch Hunter / Atlas Queue",
+  "description": "Version-tagged structure seed queue runner for enchanted golden apple (Notch apple) hunts with chunk-hash failure caching and Baritone routing.",
+  "authors": [
+    "PlayWit Creations"
+  ],
+  "contact": {
+    "sources": "https://github.com/SayGreyAllDay/Notch-Hunter"
+  },
+  "license": "MIT",
+  "icon": "assets/atlas_queue/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.atlasqueue.AtlasQueueClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  },
+  "suggests": {
+    "baritone": "*",
+    "meteor-client": "*"
+  }
+}

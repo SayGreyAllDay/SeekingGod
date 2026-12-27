@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+}
+
+version = "${project.mod_version}+${project.minecraft_version}"
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+    options.release = 21
+}
+
+jar {
+    manifest {
+        attributes(
+            'Manifest-Version': '1.0',
+            'Implementation-Title': 'Notch Hunter (Atlas Queue)',
+            'Implementation-Version': project.version,
+            'Fabric-Minecraft-Version': project.minecraft_version,
+            'Main-Class': 'com.atlasqueue.AtlasQueueClient'
+        )
+    }
+}
