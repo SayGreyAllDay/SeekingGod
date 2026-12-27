@@ -32,8 +32,8 @@
   "keybinds": {
     "openConfig": {
       "modifier": "key.keyboard.unknown",
-      "key": "key.keyboard.f6",
-      "label": "F6"
+      "key": "key.keyboard.v",
+      "label": "V"
     }
   },
   "stability": {

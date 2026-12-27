@@ -105,9 +105,9 @@ export function createDefaultConfig(): PlannerConfig {
       requireEnderChestInInventory: true,
     },
     keybinds: {
-      openConfigKey: 'key.keyboard.f6',
+      openConfigKey: 'key.keyboard.v',
       openConfigModifier: 'key.keyboard.unknown',
-      openConfigLabel: 'F6',
+      openConfigLabel: 'V',
     },
     logoutCapture: {
       enabled: true,

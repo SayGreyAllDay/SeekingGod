@@ -16,6 +16,9 @@
   "entrypoints": {
     "client": [
       "com.atlasqueue.AtlasQueueClient"
+    ],
+    "modmenu": [
+      "com.atlasqueue.AtlasQueueModMenuApi"
     ]
   },
   "custom": {
